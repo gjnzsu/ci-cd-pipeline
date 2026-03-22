@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C c:/SourceCode/ci-cd-pipeline log --oneline -5)",
+      "Bash(git -C c:/SourceCode/ci-cd-pipeline branch -a)",
+      "Bash('c:/SourceCode/ci-cd-pipeline/helloworld-service/pom.xml':*)",
+      "Bash('c:/SourceCode/ci-cd-pipeline/helloworld-service/src/main/resources/application.properties':*)",
+      "Bash('c:/SourceCode/ci-cd-pipeline/.github/workflows/ci.yml':*)",
+      "Bash(\"/c/SourceCode/ci-cd-pipeline/helloworld-service/pom.xml\":*)",
+      "Bash('c:/SourceCode/ci-cd-pipeline/scripts/setup-gcp.sh':*)",
+      "Bash(chmod +x 'c:/SourceCode/ci-cd-pipeline/scripts/setup-gcp.sh')",
+      "Bash('c:/SourceCode/ci-cd-pipeline/docs/devops_plan.md':*)",
+      "Bash(git:*)"
+    ]
+  }
+}
