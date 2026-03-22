@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloworld-service
+  namespace: helloworld
+  labels:
+    app: helloworld-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: helloworld-service
+  template:
+    metadata:
+      labels:
+        app: helloworld-service
+    spec:
+      containers:
+        - name: helloworld-service
+          image: IMAGE_PLACEHOLDER
+          ports:
+            - containerPort: 8080
+          # S-04 (HIGH): Resource requests and limits prevent noisy-neighbor issues and DoS.
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3

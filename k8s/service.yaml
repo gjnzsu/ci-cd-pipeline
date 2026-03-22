@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: helloworld-service
+  namespace: helloworld
+  labels:
+    app: helloworld-service
+spec:
+  type: LoadBalancer
+  # S-05 (HIGH): For production, restrict access by setting loadBalancerSourceRanges to known
+  # CIDR blocks (e.g., your office IP or VPN range) to prevent unrestricted public internet access.
+  # Example:
+  #   loadBalancerSourceRanges:
+  #     - "203.0.113.0/24"   # Office IP range
+  #     - "10.0.0.0/8"       # Internal VPN
+  # For MVP/PoC this is left open; restrict before any production deployment.
+  selector:
+    app: helloworld-service
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
