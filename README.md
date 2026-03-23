@@ -236,3 +236,6 @@ kubectl get service helloworld-service -n helloworld --watch
 docker compose up --build -e SERVER_PORT=9090
 curl http://localhost:9090/hello
 ```
+### My test case
+# 1. Test the docker service deployment
+# 2. Test the git commit how to trigger the CI process

@@ -10,7 +10,8 @@
       "Bash('c:/SourceCode/ci-cd-pipeline/scripts/setup-gcp.sh':*)",
       "Bash(chmod +x 'c:/SourceCode/ci-cd-pipeline/scripts/setup-gcp.sh')",
       "Bash('c:/SourceCode/ci-cd-pipeline/docs/devops_plan.md':*)",
-      "Bash(git:*)"
+      "Bash(git:*)",
+      "Bash(curl:*)"
     ]
   }
 }
