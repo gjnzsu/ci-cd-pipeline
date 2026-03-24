@@ -238,4 +238,6 @@ curl http://localhost:9090/hello
 ```
 ### My test case
 # 1. Test the docker service deployment
-# 2. Test the git commit how to trigger the CI process
+# 2. Test the git commit how to trigger the CI process!
+# 3. Test the GCP setup
+# 4. Test the github action to trigger entire CI-CD process
